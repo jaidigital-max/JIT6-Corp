@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>About — JIT6 Corp</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="page-loader"><div class="loader-logo">JIT6</div><div class="loader-sub">Corp</div><div class="loader-bar"></div></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand-wrap" href="index.html"><span class="brand-icon">J6</span><span class="brand-name">JIT6 <em>Corp</em></span></a>
+    <nav class="menu">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="ship.html"     class="nav-link">Logistics</a>
+      <a href="about.html"    class="nav-link active">About</a>
+      <a href="cart.html"     class="nav-cart">🛒 Cart <span class="cart-badge" id="cart-count">0</span></a>
+      <button class="nav-icon-btn" id="settingsBtn">⚙</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="section" style="padding-top:140px">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Visual -->
+      <div class="about-visual reveal-left">
+        <div class="about-visual-ring"></div>
+        <div class="about-visual-ring"></div>
+        <div class="about-visual-logo">JIT6</div>
+      </div>
+      <!-- Text -->
+      <div class="about-text reveal-right">
+        <span class="label" style="margin-bottom:16px">Our Story</span>
+        <h2>Built to Serve,<br/><span class="gradient-text">Built to Last.</span></h2>
+        <p style="margin-top:20px">JIT6 Corp is a Nigerian enterprise focused on delivering premium products and intelligent logistics solutions. We believe commerce should be fast, reliable, and accessible to everyone.</p>
+        <p>Our platform combines a curated product catalogue with corporate-grade shipping and delivery capabilities — making JIT6 Corp a one-stop destination for both individual customers and businesses.</p>
+        <div class="info-list">
+          <div class="info-item"><span>Founded</span><span>2024</span></div>
+          <div class="info-item"><span>Headquarters</span><span>Lagos, Nigeria</span></div>
+          <div class="info-item"><span>Core Services</span><span>E-commerce &amp; Logistics</span></div>
+          <div class="info-item"><span>Version</span><span>v2.0 Premium</span></div>
+          <div class="info-item"><span>Coverage</span><span>Nigeria &amp; Growing</span></div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="products.html">Shop Products</a>
+          <a class="btn btn-outline" href="contact-jit6.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider" style="margin:0"></div>
+
+<!-- VALUES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Our Values</span>
+      <h2>What Drives Us</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-d1">
+        <div class="feature-icon">🎯</div>
+        <h4>Precision</h4>
+        <p>Every product and every delivery is handled with care and attention to detail. No shortcuts, no compromises.</p>
+      </div>
+      <div class="feature-card reveal reveal-d2">
+        <div class="feature-icon">🤝</div>
+        <h4>Trust</h4>
+        <p>We build long-term relationships with our customers by being consistent, transparent, and reliable.</p>
+      </div>
+      <div class="feature-card reveal reveal-d3">
+        <div class="feature-icon">🚀</div>
+        <h4>Innovation</h4>
+        <p>We continuously improve our platform and services to meet the evolving needs of modern commerce.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"><div class="container"><div class="footer-inner">
+  <span class="footer-brand">JIT6 Corp</span>
+  <nav class="footer-links"><a href="products.html">Products</a><a href="ship.html">Logistics</a><a href="contact-jit6.html">Contact</a></nav>
+  <span class="footer-copy">© <span id="year"></span> JIT6 Corp.</span>
+</div></div></footer>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

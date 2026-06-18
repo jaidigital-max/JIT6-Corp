@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>My Orders — JIT6 Corp</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="page-loader"><div class="loader-logo">JIT6</div><div class="loader-sub">Corp</div><div class="loader-bar"></div></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand-wrap" href="index.html"><span class="brand-icon">J6</span><span class="brand-name">JIT6 <em>Corp</em></span></a>
+    <nav class="menu">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="orders.html"   class="nav-link active">Orders</a>
+      <a href="cart.html"     class="nav-cart">🛒 Cart <span class="cart-badge" id="cart-count">0</span></a>
+      <button class="nav-icon-btn" id="settingsBtn">⚙</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-inner">
+      <span class="label reveal" style="margin-bottom:14px">Account</span>
+      <h1 class="reveal">My Orders</h1>
+      <p class="reveal" style="color:var(--text-2);margin-top:10px;font-size:.95rem">Your complete purchase history, pulled directly from your account.</p>
+    </div>
+  </div>
+</div>
+
+<main class="section-sm" style="padding-top:0">
+  <div class="container" style="max-width:760px">
+    <div id="ordersContainer"></div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-inner">
+  <span class="footer-brand">JIT6 Corp</span>
+  <nav class="footer-links"><a href="products.html">Products</a><a href="settings.html">Settings</a></nav>
+  <span class="footer-copy">© <span id="year"></span> JIT6 Corp.</span>
+</div></div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

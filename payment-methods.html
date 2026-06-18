@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Payment Methods — JIT6 Corp</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="page-loader"><div class="loader-logo">JIT6</div><div class="loader-sub">Corp</div><div class="loader-bar"></div></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand-wrap" href="index.html"><span class="brand-icon">J6</span><span class="brand-name">JIT6 <em>Corp</em></span></a>
+    <nav class="menu">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="cart.html"  class="nav-cart">🛒 Cart <span class="cart-badge" id="cart-count">0</span></a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="settings-wrap">
+    <a class="back-btn reveal" href="settings.html">← Settings</a>
+    <span class="label reveal" style="margin-bottom:14px">Wallet</span>
+    <h1 class="reveal" style="margin-bottom:32px">Payment Methods</h1>
+
+    <div class="settings-section reveal reveal-d1">
+      <div class="settings-section-title">Saved Methods</div>
+
+      <div class="payment-card">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span class="payment-icon">💳</span>
+          <div class="payment-info">
+            <h4>Visa •••• 4242</h4>
+            <p>Expires 12/26</p>
+          </div>
+        </div>
+        <span style="font-size:.75rem;background:var(--gold-dim);color:var(--accent);padding:4px 10px;border-radius:999px;font-weight:700">Default</span>
+      </div>
+
+      <div class="payment-card">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span class="payment-icon">🏦</span>
+          <div class="payment-info">
+            <h4>Bank Transfer</h4>
+            <p>GTBank — Active</p>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm">Remove</button>
+      </div>
+
+      <div class="payment-card">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span class="payment-icon">📱</span>
+          <div class="payment-info">
+            <h4>Opay</h4>
+            <p>Mobile wallet</p>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm">Remove</button>
+      </div>
+    </div>
+
+    <div class="add-payment reveal reveal-d2" onclick="showToast('Feature coming soon!','info')">
+      <span style="font-size:1.4rem">+</span>
+      <span>Add Payment Method</span>
+    </div>
+
+    <div class="settings-section reveal reveal-d3" style="margin-top:24px">
+      <div class="settings-section-title">Security</div>
+      <div class="settings-item">
+        <span>Transaction PIN</span><span class="arrow">›</span>
+      </div>
+      <div class="settings-item">
+        <span>Biometric Authentication</span>
+        <div class="toggle-switch"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-inner">
+  <span class="footer-brand">JIT6 Corp</span>
+  <span class="footer-copy">© <span id="year"></span> JIT6 Corp.</span>
+</div></div></footer>
+<script src="app.js"></script>
+<script src="config.js"></script>
+</body>
+</html>

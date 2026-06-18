@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Products — JIT6 Corp</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="page-loader"><div class="loader-logo">JIT6</div><div class="loader-sub">Corp</div><div class="loader-bar"></div></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand-wrap" href="index.html"><span class="brand-icon">J6</span><span class="brand-name">JIT6 <em>Corp</em></span></a>
+    <nav class="menu">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="products.html" class="nav-link active">Products</a>
+      <a href="ship.html"     class="nav-link">Logistics</a>
+      <a href="about.html"    class="nav-link">About</a>
+      <a href="cart.html"     class="nav-cart">🛒 Cart <span class="cart-badge" id="cart-count">0</span></a>
+      <button class="nav-icon-btn" id="settingsBtn">⚙</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-inner">
+      <span class="label reveal" style="margin-bottom:14px">JIT6 Products</span>
+      <h1 class="reveal">Premium Products,<br/><span class="gradient-text">Fair Prices.</span></h1>
+      <p class="reveal" style="margin-top:14px;font-size:1.05rem;color:var(--text-2)">Curated selection of technology, accessories, and lifestyle products — built for quality.</p>
+    </div>
+  </div>
+</div>
+
+<main class="section-sm" style="padding-top:0">
+  <div class="container">
+    <div id="productGrid" class="product-grid"></div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-inner">
+  <span class="footer-brand">JIT6 Corp</span>
+  <nav class="footer-links"><a href="index.html">Home</a><a href="ship.html">Logistics</a><a href="contact-jit6.html">Contact</a></nav>
+  <span class="footer-copy">© <span id="year"></span> JIT6 Corp.</span>
+</div></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

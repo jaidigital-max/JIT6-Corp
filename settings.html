@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Settings — JIT6 Corp</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="page-loader"><div class="loader-logo">JIT6</div><div class="loader-sub">Corp</div><div class="loader-bar"></div></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand-wrap" href="index.html"><span class="brand-icon">J6</span><span class="brand-name">JIT6 <em>Corp</em></span></a>
+    <nav class="menu">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="cart.html"     class="nav-cart">🛒 Cart <span class="cart-badge" id="cart-count">0</span></a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="settings-wrap">
+    <span class="label reveal" style="margin-bottom:16px">Account</span>
+    <h1 class="reveal" style="margin-bottom:32px">Settings</h1>
+
+    <!-- Profile Card -->
+    <div class="settings-profile-card reveal">
+      <div class="profile-left">
+        <div class="avatar" id="settings-avatar">G</div>
+        <div>
+          <div class="profile-name" id="settings-user-name">Guest</div>
+          <div class="profile-role" id="settings-user-email" style="font-size:.8rem;color:var(--text-2)">Not logged in</div>
+        </div>
+      </div>
+      <div id="auth-logged-out">
+        <a class="btn btn-ghost btn-sm" href="login.html">Login / Sign up</a>
+      </div>
+      <div id="auth-logged-in" style="display:none">
+        <a class="btn btn-ghost btn-sm" href="order.html">My Orders</a>
+      </div>
+    </div>
+
+    <!-- Account Settings -->
+    <div class="settings-section reveal reveal-d2">
+      <div class="settings-section-title">Account</div>
+      <a class="settings-item" id="auth-login-item" href="login.html">
+        <span>Login / Sign up</span><span class="arrow">›</span>
+      </a>
+      <a class="settings-item" href="payment-methods.html">
+        <span>Payment Methods</span><span class="arrow">›</span>
+      </a>
+    </div>
+
+    <!-- Preferences -->
+    <div class="settings-section reveal reveal-d3">
+      <div class="settings-section-title">Preferences</div>
+      <a class="settings-item" href="country-region.html">
+        <span>Country &amp; Region</span><span class="value">NG</span>
+      </a>
+      <div class="settings-item">
+        <span>Language</span><span class="value">English</span>
+      </div>
+      <div class="settings-item">
+        <span>Currency</span><span class="value">NGN (₦)</span>
+      </div>
+      <div class="settings-item" id="toggleDark" style="cursor:pointer">
+        <span>Dark Mode</span>
+        <div class="toggle-switch on"></div>
+      </div>
+    </div>
+
+    <!-- App -->
+    <div class="settings-section reveal reveal-d4">
+      <div class="settings-section-title">App</div>
+      <a class="settings-item" href="about.html">
+        <span>About JIT6 Corp</span><span class="arrow">›</span>
+      </a>
+      <a class="settings-item" href="contact-jit6.html">
+        <span>Contact Support</span><span class="arrow">›</span>
+      </a>
+      <div class="settings-item" style="cursor:pointer" onclick="alert('Link copied!')">
+        <span>Share this App</span><span class="arrow">↗</span>
+      </div>
+    </div>
+
+    <!-- Danger -->
+    <div class="settings-section reveal">
+      <div class="settings-section-title">Account Actions</div>
+      <div class="settings-item danger" id="logoutBtn" style="cursor:pointer">
+        <span>Log Out</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-inner">
+  <span class="footer-brand">JIT6 Corp</span>
+  <span class="footer-copy">© <span id="year"></span> JIT6 Corp.</span>
+</div></div></footer>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+  // Sync toggle state
+  const dt = document.querySelector('#toggleDark .toggle-switch');
+  if(dt) dt.classList.toggle('on', !document.body.classList.contains('light'));
+</script>
+</body>
+</html>

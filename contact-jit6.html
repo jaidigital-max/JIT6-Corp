@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Contact — JIT6 Corp</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="page-loader"><div class="loader-logo">JIT6</div><div class="loader-sub">Corp</div><div class="loader-bar"></div></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand-wrap" href="index.html"><span class="brand-icon">J6</span><span class="brand-name">JIT6 <em>Corp</em></span></a>
+    <nav class="menu">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="ship.html"     class="nav-link">Logistics</a>
+      <a href="about.html"    class="nav-link">About</a>
+      <a href="cart.html"     class="nav-cart">🛒 Cart <span class="cart-badge" id="cart-count">0</span></a>
+      <button class="nav-icon-btn" id="settingsBtn">⚙</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-inner">
+      <span class="label reveal" style="margin-bottom:14px">Get in Touch</span>
+      <h1 class="reveal">We're Here<br/><span class="gradient-text">to Help.</span></h1>
+      <p class="reveal" style="margin-top:14px;color:var(--text-2)">Reach out for product inquiries, logistics questions, or anything else.</p>
+    </div>
+  </div>
+</div>
+
+<main class="section-sm" style="padding-top:0">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Info -->
+      <div class="reveal-left">
+        <h3 style="margin-bottom:4px">Contact Information</h3>
+        <p style="color:var(--text-2);font-size:.875rem;margin-bottom:24px">We respond within 24 hours on business days.</p>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📧</div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-value"><a href="mailto:jit6corp006@gmail.com" style="color:var(--text);transition:var(--t)">jit6corp006@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📞</div>
+          <div>
+            <div class="contact-info-label">Phone</div>
+            <div class="contact-info-value"><a href="tel:+2348080432392" style="color:var(--text);transition:var(--t)">+234 808 043 2392</a></div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📍</div>
+          <div>
+            <div class="contact-info-label">Location</div>
+            <div class="contact-info-value">Lagos, Nigeria</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">🕐</div>
+          <div>
+            <div class="contact-info-label">Business Hours</div>
+            <div class="contact-info-value">Mon–Sat, 8am – 9pm WAT</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal-right">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:36px">
+          <h3 style="margin-bottom:24px">Send a Message</h3>
+          <form class="form-grid" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Name</label>
+                <input class="form-input" placeholder="Your name" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input class="form-input" type="email" placeholder="you@example.com" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input class="form-input" placeholder="How can we help?" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea class="form-textarea" id="cmessage" placeholder="Tell us more..." required></textarea>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-inner">
+  <span class="footer-brand">JIT6 Corp</span>
+  <nav class="footer-links"><a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About</a></nav>
+  <span class="footer-copy">© <span id="year"></span> JIT6 Corp.</span>
+</div></div></footer>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

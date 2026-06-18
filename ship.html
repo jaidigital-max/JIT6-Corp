@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Logistics — JIT6 Corp</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="page-loader"><div class="loader-logo">JIT6</div><div class="loader-sub">Corp</div><div class="loader-bar"></div></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand-wrap" href="index.html"><span class="brand-icon">J6</span><span class="brand-name">JIT6 <em>Corp</em></span></a>
+    <nav class="menu">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="ship.html"     class="nav-link active">Logistics</a>
+      <a href="cart.html"     class="nav-cart">🛒 Cart <span class="cart-badge" id="cart-count">0</span></a>
+      <button class="nav-icon-btn" id="settingsBtn">⚙</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-inner">
+      <span class="label reveal" style="margin-bottom:14px">JIT6 Logistics</span>
+      <h1 class="reveal">Corporate-Grade<br/><span class="gradient-text">Shipping Solutions.</span></h1>
+      <p class="reveal" style="margin-top:14px;color:var(--text-2);font-size:1.05rem">Reliable parcel shipping and delivery across Nigeria and beyond.</p>
+    </div>
+  </div>
+</div>
+
+<main class="section-sm" style="padding-top:0">
+  <div class="container">
+
+    <!-- STATS ROW -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:52px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;text-align:center" class="reveal reveal-d1">
+        <div style="font-size:2rem;font-family:var(--ff-display);font-weight:800;color:var(--accent)">48h</div>
+        <div style="font-size:.78rem;color:var(--text-2);text-transform:uppercase;letter-spacing:.08em;margin-top:6px">Avg Delivery Time</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;text-align:center" class="reveal reveal-d2">
+        <div style="font-size:2rem;font-family:var(--ff-display);font-weight:800;color:var(--accent)">36</div>
+        <div style="font-size:.78rem;color:var(--text-2);text-transform:uppercase;letter-spacing:.08em;margin-top:6px">States Covered</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;text-align:center" class="reveal reveal-d3">
+        <div style="font-size:2rem;font-family:var(--ff-display);font-weight:800;color:var(--accent)">100%</div>
+        <div style="font-size:.78rem;color:var(--text-2);text-transform:uppercase;letter-spacing:.08em;margin-top:6px">Tracked Shipments</div>
+      </div>
+    </div>
+
+    <div class="logistics-grid">
+      <!-- SHIP PACKAGE -->
+      <div class="logistics-card reveal-left">
+        <div class="logistics-icon">📦</div>
+        <h2>Ship a Package</h2>
+        <p>Send parcels safely across cities and states. Fast, reliable, and fully tracked from pickup to delivery.</p>
+        <form class="form-grid" id="shipForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Sender Name</label>
+              <input class="form-input" placeholder="Your name" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Receiver Name</label>
+              <input class="form-input" placeholder="Recipient's name" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pickup Location</label>
+            <input class="form-input" placeholder="Street, Area, City" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Delivery Location</label>
+            <input class="form-input" placeholder="Street, Area, City" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Package Weight (kg)</label>
+              <input class="form-input" type="number" min="0.1" step="0.1" placeholder="e.g. 2.5" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Package Type</label>
+              <select class="form-select">
+                <option>Documents</option>
+                <option>Fragile</option>
+                <option>Electronics</option>
+                <option>General Goods</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">Submit Shipment →</button>
+        </form>
+      </div>
+
+      <!-- REQUEST DELIVERY -->
+      <div class="logistics-card reveal-right">
+        <div class="logistics-icon">🚚</div>
+        <h2>Request Delivery</h2>
+        <p>Need something picked up and delivered? Submit a delivery request and our team will handle it.</p>
+        <form class="form-grid" id="requestForm">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input class="form-input" placeholder="Full name" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input class="form-input" type="tel" placeholder="+234 800 000 0000" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pickup Address</label>
+            <input class="form-input" placeholder="Where to pick up from" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Delivery Address</label>
+            <input class="form-input" placeholder="Where to deliver to" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Notes (optional)</label>
+            <textarea class="form-textarea" placeholder="Any special instructions..." style="min-height:80px"></textarea>
+          </div>
+          <button class="btn btn-blue btn-full" type="submit">Request Delivery →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-inner">
+  <span class="footer-brand">JIT6 Corp</span>
+  <nav class="footer-links"><a href="index.html">Home</a><a href="products.html">Products</a><a href="contact-jit6.html">Contact</a></nav>
+  <span class="footer-copy">© <span id="year"></span> JIT6 Corp.</span>
+</div></div></footer>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="JIT6 Corp — Modern products, smart logistics. Delivered."/>
+<title>JIT6 Corp — Home</title>
+<link rel="stylesheet" href="style.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div class="page-loader">
+  <div class="loader-logo">JIT6</div>
+  <div class="loader-sub">Corp</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand-wrap" href="index.html">
+      <span class="brand-icon">J6</span>
+      <span class="brand-name">JIT6 <em>Corp</em></span>
+    </a>
+    <nav class="menu" id="mainMenu">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="ship.html"     class="nav-link">Logistics</a>
+      <a href="about.html"    class="nav-link">About</a>
+      <a href="cart.html"     class="nav-cart">
+        🛒 Cart <span class="cart-badge" id="cart-count">0</span>
+      </a>
+      <button class="nav-icon-btn" id="settingsBtn" title="Settings">⚙</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Enterprise Solutions</span>
+      <h1 class="hero-title">
+        <span class="line"><span class="word">Modern</span><span class="word">&nbsp;Products.</span></span>
+        <span class="line"><span class="word">Smart</span><span class="word">&nbsp;Logistics.</span></span>
+        <span class="line"><span class="word gradient-text">Delivered.</span></span>
+      </h1>
+      <p class="hero-subtitle">
+        JIT6 Corp brings you premium products and intelligent corporate logistics —
+        from your doorstep to the world, with speed and precision.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="products.html">Shop Products →</a>
+        <a class="btn btn-outline btn-lg" href="ship.html">Ship a Package</a>
+      </div>
+      <div class="hero-badges">
+        <span class="hero-badge"><span class="hero-badge-dot"></span>Fast Delivery</span>
+        <span class="hero-badge"><span class="hero-badge-dot"></span>Secure Checkout</span>
+        <span class="hero-badge"><span class="hero-badge-dot"></span>Nigeria & Beyond</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number"><span data-count="4800">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat-item reveal reveal-d1">
+        <div class="stat-number"><span data-count="12000">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Orders Delivered</div>
+      </div>
+      <div class="stat-item reveal reveal-d2">
+        <div class="stat-number"><span data-count="4">0</span></div>
+        <div class="stat-label">Premium Products</div>
+      </div>
+      <div class="stat-item reveal reveal-d3">
+        <div class="stat-number"><span data-count="99">0</span><span class="stat-suffix">%</span></div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="label">What We Do</span>
+      <h2>Two Pillars of Excellence</h2>
+      <p>Premium products and intelligent logistics — everything you need, handled with care.</p>
+    </div>
+    <div class="services-grid">
+      <!-- Products -->
+      <div class="service-card reveal-left">
+        <span class="service-card-label">🛍 JIT6 Products</span>
+        <h3>Shop Premium<br/>Products</h3>
+        <p>Discover a curated selection of technology, accessories, home goods, and more. Quality you can trust, prices built for value.</p>
+        <div class="service-card-actions">
+          <a class="btn btn-primary" href="products.html">Browse Products</a>
+          <a class="btn btn-ghost" href="cart.html">View Cart</a>
+        </div>
+        <div class="service-card-visual">🛍</div>
+      </div>
+      <!-- Logistics -->
+      <div class="service-card reveal-right">
+        <span class="service-card-label" style="border-color:rgba(0,123,255,.3);color:var(--blue);background:var(--blue-dim)">📦 JIT6 Logistics</span>
+        <h3>Corporate-Grade<br/>Logistics</h3>
+        <p>Reliable parcel shipping, door-to-door delivery, and corporate logistics solutions. Fast, trackable, and dependable.</p>
+        <div class="service-card-actions">
+          <a class="btn btn-blue" href="ship.html">Ship a Package</a>
+          <a class="btn btn-ghost" href="request.html">Request Delivery</a>
+        </div>
+        <div class="service-card-visual">📦</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Why JIT6</span>
+      <h2>Built Different</h2>
+      <p>Every part of our platform is crafted to deliver an experience that's fast, trustworthy, and premium.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-d1">
+        <div class="feature-icon">⚡</div>
+        <h4>Instant Checkout</h4>
+        <p>Streamlined cart and checkout flow. Go from browsing to confirmed order in under a minute.</p>
+      </div>
+      <div class="feature-card reveal reveal-d2">
+        <div class="feature-icon">🔒</div>
+        <h4>Secure & Private</h4>
+        <p>Your orders and data stay on-device. No third-party tracking, no data selling — ever.</p>
+      </div>
+      <div class="feature-card reveal reveal-d3">
+        <div class="feature-icon">📍</div>
+        <h4>Nigeria-First</h4>
+        <p>Naira pricing, local delivery options, and regional coverage built around your geography.</p>
+      </div>
+      <div class="feature-card reveal reveal-d4">
+        <div class="feature-icon">🌍</div>
+        <h4>Global Reach</h4>
+        <p>Multi-region support, cross-border logistics, and worldwide product sourcing capabilities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="section-sm" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container" style="text-align:center;position:relative">
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:200px;background:radial-gradient(ellipse,var(--gold-glow) 0%,transparent 70%);pointer-events:none"></div>
+    <span class="label reveal" style="margin-bottom:16px">Get Started Today</span>
+    <h2 class="reveal" style="margin-bottom:16px;max-width:540px;margin-inline:auto">Ready to Experience<br/><span class="gradient-text">Premium Commerce?</span></h2>
+    <p class="reveal" style="color:var(--text-2);margin-bottom:36px;max-width:460px;margin-inline:auto">Join thousands of customers who trust JIT6 Corp for their products and logistics needs.</p>
+    <div class="hero-actions reveal" style="justify-content:center">
+      <a class="btn btn-primary btn-lg" href="products.html">Start Shopping</a>
+      <a class="btn btn-outline btn-lg" href="about.html">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-brand">JIT6 Corp</span>
+      <nav class="footer-links">
+        <a href="products.html">Products</a>
+        <a href="ship.html">Logistics</a>
+        <a href="about.html">About</a>
+        <a href="contact-jit6.html">Contact</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+      <span class="footer-copy">© <span id="year"></span> JIT6 Corp. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

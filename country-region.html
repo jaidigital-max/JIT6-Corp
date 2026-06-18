@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Country &amp; Region — JIT6 Corp</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="page-loader"><div class="loader-logo">JIT6</div><div class="loader-sub">Corp</div><div class="loader-bar"></div></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand-wrap" href="index.html"><span class="brand-icon">J6</span><span class="brand-name">JIT6 <em>Corp</em></span></a>
+    <nav class="menu">
+      <a href="index.html" class="nav-link">Home</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="settings-wrap">
+    <a class="back-btn reveal" href="settings.html">← Settings</a>
+    <span class="label reveal" style="margin-bottom:14px">Preferences</span>
+    <h1 class="reveal" style="margin-bottom:8px">Country &amp; Region</h1>
+    <p class="reveal" style="color:var(--text-2);font-size:.9rem;margin-bottom:36px">Used for pricing, shipping options, and local recommendations.</p>
+
+    <div class="settings-section reveal reveal-d1">
+      <div class="settings-section-title">Location</div>
+
+      <div class="settings-item column">
+        <label class="form-label">Country</label>
+        <select class="form-select" id="countrySelect" style="margin-top:0">
+          <option value="Nigeria">🇳🇬 Nigeria</option>
+          <option value="United States">🇺🇸 United States</option>
+          <option value="United Kingdom">🇬🇧 United Kingdom</option>
+          <option value="Canada">🇨🇦 Canada</option>
+          <option value="Germany">🇩🇪 Germany</option>
+          <option value="France">🇫🇷 France</option>
+          <option value="Ghana">🇬🇭 Ghana</option>
+        </select>
+      </div>
+
+      <div class="settings-item column">
+        <label class="form-label">State / Region</label>
+        <select class="form-select" id="regionSelect" style="margin-top:0"></select>
+      </div>
+
+      <div class="settings-item column">
+        <label class="form-label">Language</label>
+        <select class="form-select" id="languageSelect" style="margin-top:0">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="ha">Hausa</option>
+          <option value="yo">Yorùbá</option>
+          <option value="ig">Igbo</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:20px" class="reveal reveal-d2">
+      <button class="btn btn-primary btn-full" id="saveRegionBtn">Save Changes</button>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container"><div class="footer-inner">
+  <span class="footer-brand">JIT6 Corp</span>
+  <span class="footer-copy">© <span id="year"></span> JIT6 Corp.</span>
+</div></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
