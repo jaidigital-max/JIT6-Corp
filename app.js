@@ -6,10 +6,36 @@
 
 /* ── PRODUCTS ─────────────────────────────────────────────── */
 const PRODUCTS = [
-  { id:'p1', name:'Thumb Sleeves',    price:1300,   img:'thumb sleeves.jpg', desc:'High-quality thumb sleeves engineered for precision gaming performance. Anti-sweat, ultra-thin control coating.' },
-  { id:'p2', name:'iPhone 15',        price:999000, img:'assets/prod2.jpg',  desc:'Apple iPhone 15 — Dynamic Island, 48MP camera, USB-C, all-day battery. The future in your hands.' },
-  { id:'p3', name:'HP Laptop',        price:376450, img:'assets/prod3.jpg',  desc:'Reliable HP laptop for school, work, and creativity. Fast processor, crisp display, long battery life.' },
-  { id:'p4', name:'Cooking Pots Set', price:250000, img:'assets/prod4.jpg',  desc:'4-piece premium non-stick pot set. Durable, even-heat distribution, PFOA-free.' },
+ { id:'p1',
+     name:'Thumb Sleeves',   
+     price:1300,  
+     img:'thumb sleeve.png', 
+     desc:'High-quality thumb sleeves engineered for precision gaming performance. Anti-sweat, ultra-thin control coating.' },
+
+  { id:'p2', 
+     name:'Pink Heart Necklace',       
+     price:2000,  
+     img:'glass necklace.jpg', 
+     desc:'Elegant pink heart necklace for a touch of charm.' },
+
+  { id:'p3',
+     name:'Heart Pendant',       
+     price:1500,
+     img:'necklace.jpg',  
+     desc:'Timeless elegance, perfect for any occasion.' },
+
+  { id:'p4', 
+     name:'Pimple Patches', 
+     price:400, 
+     img:'Pimple Patch.jpg',  
+     desc:'Effective solution for targeting and treating pimples/fashion patches.' },
+
+  { id: 'p5',
+      name: 'Wave Foam Clogs',
+      price:8500,
+      img:'Orange Crocs.png',
+      desc:'A pair of vibrant orange Wave Foam Clogs, featuring a sculpted wave-inspired design that combines standout style with everyday comfort. Perfect for casual wear, indoor use, and outdoor adventures.'
+  }
 ];
 
 const $  = s => document.querySelector(s);
@@ -480,7 +506,7 @@ function initLenis(){if(typeof Lenis==='undefined')return;const lenis=new Lenis(
 function initLoader(){const loader=$('.page-loader');if(!loader)return;window.addEventListener('load',()=>setTimeout(()=>loader.classList.add('done'),800));setTimeout(()=>loader?.classList.add('done'),1400);}
 function initNavScroll(){const nav=$('.nav');if(!nav)return;window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});}
 function initMobileMenu(){const toggle=$('#menuToggle'),menu=$('.menu');if(!toggle||!menu)return;let overlay=$('.menu-overlay');if(!overlay){overlay=document.createElement('div');overlay.className='menu-overlay';document.body.appendChild(overlay);}const open=()=>{toggle.classList.add('open');menu.classList.add('open');overlay.classList.add('open');document.body.style.overflow='hidden';};const close=()=>{toggle.classList.remove('open');menu.classList.remove('open');overlay.classList.remove('open');document.body.style.overflow='';};toggle.addEventListener('click',()=>toggle.classList.contains('open')?close():open());overlay.addEventListener('click',close);$$('.nav-link').forEach(l=>l.addEventListener('click',close));}
-function setActiveNav(){const page=location.pathname.split('/').pop()||'index.html';$$('.nav-link').forEach(l=>l.classList.toggle('active',l.getAttribute('href')===page||(l.getAttribute('href')==='index.html'&&page==='')));}
+function setActiveNav(){const page=location.pathname.split('/').pop()||'index.html';$$('.nav-link').forEach(l=>l.classList.toggle('active',l.getAttribute('href')===page||(l.getAttribute('href')==='index.html'&&page==='')));} 
 function initTheme(){if(localStorage.getItem('jit6_theme')==='light')document.body.classList.add('light');const toggle=$('#toggleDark');if(toggle)toggle.addEventListener('click',()=>{document.body.classList.toggle('light');localStorage.setItem('jit6_theme',document.body.classList.contains('light')?'light':'dark');});}
 function initToggles(){$$('.toggle-switch').forEach(el=>el.addEventListener('click',()=>el.classList.toggle('on')));}
 function initSettings(){const btn=$('#settingsBtn');if(btn)btn.addEventListener('click',()=>location.href='settings.html');$$('#logoutBtn,.logout-btn').forEach(b=>b.addEventListener('click',logout));}
