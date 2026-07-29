@@ -8,7 +8,7 @@
 const PRODUCTS = [
  { id:'p1',
      name:'Thumb Sleeves',   
-     price:1300,  
+     price:1000,  
      img:'thumb sleeve.png', 
      desc:'High-quality thumb sleeves engineered for precision gaming performance. Anti-sweat, ultra-thin control coating.' },
 
@@ -28,13 +28,56 @@ const PRODUCTS = [
      name:'Pimple Patches', 
      price:400, 
      img:'Pimple Patch.jpg',  
-     desc:'Effective solution for targeting and treating pimples/fashion patches.' },
+     desc:'Effective solution for targeting and treating pimples/fashion patches.' 
+    },
 
   { id: 'p5',
       name: 'Wave Foam Clogs',
       price:8500,
       img:'Orange Crocs.png',
       desc:'A pair of vibrant orange Wave Foam Clogs, featuring a sculpted wave-inspired design that combines standout style with everyday comfort. Perfect for casual wear, indoor use, and outdoor adventures.'
+  },
+  
+  { id: 'p6',
+     name: 'Luna Moonstone Pendant',
+     price:2000,
+     img:'Luna Moonstone Pendant.jpg',
+     desc:'A handcrafted vintage-inspired pendant featuring a luminous moonstone wrapped in an elegant antique silver design. Perfect for everyday wear or as a meaningful gift, this necklace adds a mystical and sophisticated touch to any outfit.'
+  },
+
+  { id: 'p7',
+     name: 'Celestial Layered Necklace Set',
+     price:2500,
+     img:'Necklace Set.jpg',
+     desc:'Elevate your look with this trendy layered necklace featuring colorful beads and celestial charms. Perfect for adding a bohemian flair to your outfit, this set is versatile for both casual and dressy occasions.'
+  },
+
+  { id: 'p8',
+     name: 'Blush Bloom Press-On Nails',
+     price:3500,
+     img:'Blush Bloom.jpg',
+     desc:'Add a pop of color to your nails with these stunning press-on nails, perfect for any occasion.'
+  },
+
+  { id: 'p9',
+     name: 'Kawaii Headphone Keychain',
+     price:1500,
+     img:'Kawaii Headphone Keychain.jpg',
+     desc:'Add a cute and functional touch to your headphones with this adorable keychain. Note: Price is for a piece.'
+  },
+
+  { id: 'p10',
+      name: 'Tropical Blossom Press-On Nails',
+      price:3500,
+      img:'Tropical Blossom.jpg',
+      desc:'Add a pop of color to your nails with these stunning press-on nails, perfect for any occasion. Salon-quality beauty in minutes.'
+  },
+
+  { id: 'p11',
+     name: 'Golden Solstice Gemstone Necklace',
+     price:2500,
+     img:'Golden Gemstone Necklace.jpg',
+     desc:'A radiant necklace featuring a golden solstice gemstone, perfect for adding a touch of warmth and elegance to any outfit.'
   }
 ];
 
