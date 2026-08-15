@@ -4,6 +4,55 @@
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Login — JIT6 Corp</title>
 <link rel="stylesheet" href="style.css"/>
+<style>
+/* ── Password field wrapper ── */
+.pw-wrap {
+  position: relative;
+}
+.pw-wrap .form-input {
+  padding-right: 46px;
+}
+.pw-toggle {
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  cursor: pointer; color: var(--text-2);
+  font-size: 17px; line-height: 1;
+  transition: color .2s;
+  padding: 0;
+}
+.pw-toggle:hover { color: var(--accent); }
+
+/* ── Password strength bar ── */
+.strength-wrap {
+  margin-top: 8px;
+  display: none;
+}
+.strength-wrap.visible { display: block; }
+.strength-bar-track {
+  height: 4px; border-radius: 4px;
+  background: var(--glass-b);
+  overflow: hidden; margin-bottom: 5px;
+}
+.strength-bar-fill {
+  height: 100%; border-radius: 4px;
+  width: 0%; transition: width .4s ease, background .4s ease;
+}
+.strength-label {
+  font-size: .72rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+/* strength colours */
+.strength-1 .strength-bar-fill { width: 25%; background: #ef4444; }
+.strength-2 .strength-bar-fill { width: 50%; background: #f97316; }
+.strength-3 .strength-bar-fill { width: 75%; background: #eab308; }
+.strength-4 .strength-bar-fill { width: 100%; background: #22c55e; }
+.strength-1 .strength-label { color: #ef4444; }
+.strength-2 .strength-label { color: #f97316; }
+.strength-3 .strength-label { color: #eab308; }
+.strength-4 .strength-label { color: #22c55e; }
+</style>
 </head>
 <body>
 <div class="page-loader"><div class="loader-logo">JIT6</div><div class="loader-sub">Corp</div><div class="loader-bar"></div></div>
@@ -11,37 +60,50 @@
 <div class="auth-wrapper">
   <div class="auth-card">
     <div class="auth-header">
-      <a href="index.html">
-        <div class="auth-logo">J6</div>
-      </a>
+      <a href="index.html"><div class="auth-logo">J6</div></a>
       <h1>JIT6 Corp</h1>
       <p id="subtitle">Login to your account</p>
     </div>
 
+    <!-- LOGIN FORM -->
     <form class="auth-form" id="loginForm">
       <div class="form-group">
         <label class="form-label">Email</label>
-        <input class="form-input" type="email" placeholder="you@example.com" required autocomplete="email"/>
+        <input class="form-input" id="login-email" type="email" placeholder="you@example.com" required autocomplete="email"/>
       </div>
       <div class="form-group">
         <label class="form-label">Password</label>
-        <input class="form-input" type="password" placeholder="••••••••" required autocomplete="current-password"/>
+        <div class="pw-wrap">
+          <input class="form-input" id="login-pw" type="password" placeholder="••••••••" required autocomplete="current-password"/>
+          <button type="button" class="pw-toggle" onclick="togglePw('login-pw', this)" title="Show/hide password">👁</button>
+        </div>
       </div>
       <button class="btn btn-primary btn-full" type="submit">Login →</button>
     </form>
 
+    <!-- SIGNUP FORM -->
     <form class="auth-form" id="signupForm" style="display:none">
       <div class="form-group">
         <label class="form-label">Full Name</label>
-        <input class="form-input" placeholder="Your full name" required autocomplete="name"/>
+        <input class="form-input" id="signup-name" placeholder="Your full name" required autocomplete="name"/>
       </div>
       <div class="form-group">
         <label class="form-label">Email</label>
-        <input class="form-input" type="email" placeholder="you@example.com" required autocomplete="email"/>
+        <input class="form-input" id="signup-email" type="email" placeholder="you@example.com" required autocomplete="email"/>
       </div>
       <div class="form-group">
         <label class="form-label">Password</label>
-        <input class="form-input" type="password" placeholder="Min. 6 characters" required autocomplete="new-password"/>
+        <div class="pw-wrap">
+          <input class="form-input" id="signup-pw" type="password" placeholder="Min. 6 characters" required autocomplete="new-password" oninput="checkStrength(this.value)"/>
+          <button type="button" class="pw-toggle" onclick="togglePw('signup-pw', this)" title="Show/hide password">👁</button>
+        </div>
+        <!-- STRENGTH BAR -->
+        <div class="strength-wrap" id="strengthWrap">
+          <div class="strength-bar-track">
+            <div class="strength-bar-fill" id="strengthFill"></div>
+          </div>
+          <span class="strength-label" id="strengthLabel">Too short</span>
+        </div>
       </div>
       <button class="btn btn-primary btn-full" type="submit">Create Account →</button>
     </form>
@@ -61,5 +123,40 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script>
+/* ── Eye toggle ── */
+function togglePw(inputId, btn) {
+  const input = document.getElementById(inputId);
+  const isHidden = input.type === 'password';
+  input.type = isHidden ? 'text' : 'password';
+  btn.textContent = isHidden ? '🙈' : '👁';
+}
+
+/* ── Password strength ── */
+function checkStrength(val) {
+  const wrap  = document.getElementById('strengthWrap');
+  const fill  = document.getElementById('strengthFill');
+  const label = document.getElementById('strengthLabel');
+  const parent = wrap.parentElement;
+
+  if (!val) { wrap.classList.remove('visible'); return; }
+  wrap.classList.add('visible');
+
+  let score = 0;
+  if (val.length >= 6)  score++;
+  if (val.length >= 10) score++;
+  if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  score = Math.max(1, score);
+
+  const levels = ['', 'strength-1', 'strength-2', 'strength-3', 'strength-4'];
+  const words  = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+
+  // Reset classes
+  wrap.classList.remove('strength-1','strength-2','strength-3','strength-4');
+  wrap.classList.add(levels[score]);
+  label.textContent = words[score];
+}
+</script>
 </body>
 </html>
